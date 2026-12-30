@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-pearl: #F6F8FB;
+  --accent-cyan: #0088FF;
+  --accent-cyan-light: #00C6FF;
+  --accent-coral: #FF5E3A;
+  --accent-coral-warm: #FF9500;
+  --accent-lavender: #9C88FF;
+  --text-primary: #121826;
+  --text-secondary: #4B5B73;
+  --glass-bg: rgba(255, 255, 255, 0.46);
+  --glass-bg-strong: rgba(255, 255, 255, 0.66);
+  --glass-border-color: rgba(255, 255, 255, 0.72);
+  --glass-border: 1px solid var(--glass-border-color);
+  --glass-specular-top: rgba(255, 255, 255, 0.98);
+  --glass-specular-bottom: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 14px 40px rgba(18, 24, 38, 0.06);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-overdamped: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Optional preview dark mode toggle inside Theme Engine */
+.leida-theme-dark {
+  --bg-canvas: #0E1420;
+  --bg-pearl: #151D2E;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --glass-bg: rgba(24, 34, 54, 0.72);
+  --glass-bg-strong: rgba(28, 40, 64, 0.88);
+  --glass-border-color: rgba(255, 255, 255, 0.16);
+  --glass-border: 1px solid var(--glass-border-color);
+  --glass-specular-top: rgba(255, 255, 255, 0.22);
+  --glass-specular-bottom: rgba(0, 0, 0, 0.25);
+  --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at 20% 15%, #eef6ff 0%, #f7f9fc 45%, #f2f5fa 100%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-os-primary {
+  color: var(--text-primary);
+}
+
+.text-os-secondary {
+  color: var(--text-secondary);
+}
+
+/* Ambient Drift Wallpaper */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-2%, 3%, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes ribbonPulse {
+  0%, 100% {
+    opacity: 0.75;
+    filter: blur(0.3px) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(0px) brightness(1.22);
+  }
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-9px, 0, 0); }
+  36% { transform: translate3d(9px, 0, 0); }
+  54% { transform: translate3d(-7px, 0, 0); }
+  72% { transform: translate3d(6px, 0, 0); }
+  88% { transform: translate3d(-3px, 0, 0); }
+}
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes facePulse {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes shutterFlash {
+  0% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes fluidEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fluidExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+}
+
+@keyframes morphOriginEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.38);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes morphOriginExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+
+@keyframes springPop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes springPopExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes shadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -32px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shadeSlideUp {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.98);
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetSlideDown {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes tactileBounce {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ribbon-pulse {
+  animation: ribbonPulse 2.4s ease-in-out infinite;
+}
+
+.animate-pin-shake {
+  animation: pinShake 0.38s var(--ease-fluid);
+}
+
+.animate-face-pulse {
+  animation: facePulse 2.2s ease-in-out infinite;
+}
+
+.animate-shutter-flash {
+  animation: shutterFlash 0.32s ease-out forwards;
+}
+
+.animate-tactile-bounce {
+  animation: tactileBounce 340ms var(--ease-spring);
+}
+
+/* True Liquid Glass Material */
+.leida-glass {
+  background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0.16) 100%
+    ),
+    var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(200%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.04);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: inset 0 1.5px 1px var(--glass-specular-top),
+    inset 0 -1px 1px var(--glass-specular-bottom),
+    var(--glass-shadow);
+}
+
+.leida-glass-strong {
+  background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.08) 55%,
+      rgba(255, 255, 255, 0.2) 100%
+    ),
+    var(--glass-bg-strong);
+  backdrop-filter: blur(34px) saturate(205%) brightness(1.04);
+  -webkit-backdrop-filter: blur(34px) saturate(205%) brightness(1.04);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: inset 0 1.5px 1px var(--glass-specular-top),
+    inset 0 -1px 1px var(--glass-specular-bottom),
+    var(--glass-shadow);
+}
+
+.leida-theme-dark .leida-glass,
+.leida-theme-dark .leida-glass-strong {
+  background: var(--glass-bg-strong);
+}
+
+/* Subtle micro-grain sheen overlay for phone viewport */
+.leida-liquid-noise {
+  background-image: radial-gradient(rgba(18, 24, 38, 0.03) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Tactile Press & Continuous Squircle */
+.leida-press {
+  transition: transform 220ms var(--ease-fluid), box-shadow 220ms var(--ease-fluid),
+    background-color 220ms var(--ease-fluid);
+  will-change: transform;
+}
+.leida-press:active {
+  transform: scale(0.94);
+}
+
+.leida-squircle {
+  border-radius: 26px;
+}
+
+/* Motion Utility Classes */
+.leida-transition-fluid {
+  animation: fluidEnter 360ms var(--ease-overdamped) both;
+  transition: transform 380ms var(--ease-overdamped), opacity 300ms var(--ease-fluid);
+  will-change: transform, opacity;
+}
+
+.leida-exit-fluid {
+  animation: fluidExit 240ms var(--ease-fluid) forwards;
+  will-change: transform, opacity;
+}
+
+.leida-transition-spring {
+  animation: springPop 400ms var(--ease-spring) both;
+  transition: transform 400ms var(--ease-spring), opacity 280ms var(--ease-fluid);
+  will-change: transform, opacity;
+}
+
+.leida-exit-spring {
+  animation: springPopExit 220ms var(--ease-fluid) forwards;
+  will-change: transform, opacity;
+}
+
+.leida-morph-enter {
+  animation: morphOriginEnter 380ms var(--ease-overdamped) both;
+  will-change: transform, opacity;
+}
+
+.leida-morph-exit {
+  animation: morphOriginExit 240ms var(--ease-fluid) forwards;
+  will-change: transform, opacity;
+}
+
+.leida-shade-enter {
+  animation: shadeSlideDown 380ms var(--ease-overdamped) both;
+  will-change: transform, opacity;
+}
+
+.leida-shade-exit {
+  animation: shadeSlideUp 240ms var(--ease-fluid) forwards;
+  will-change: transform, opacity;
+}
+
+.leida-sheet-enter {
+  animation: sheetSlideUp 380ms var(--ease-overdamped) both;
+  will-change: transform, opacity;
+}
+
+.leida-sheet-exit {
+  animation: sheetSlideDown 240ms var(--ease-fluid) forwards;
+  will-change: transform, opacity;
+}
+
+/* Layered Depth Backdrop Scaling */
+.leida-depth-backdrop {
+  transition: transform 400ms var(--ease-overdamped), filter 380ms var(--ease-fluid),
+    opacity 360ms var(--ease-fluid);
+  will-change: transform, filter, opacity;
+}
+
+.leida-depth-receded {
+  transform: scale(0.95);
+  filter: blur(5px) brightness(0.94);
+  opacity: 0.88;
+}
+
+/* Hide scrollbars inside phone viewport while keeping scroll functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-drift,
+  .animate-ribbon-pulse,
+  .animate-face-pulse,
+  .animate-tactile-bounce,
+  .leida-transition-fluid,
+  .leida-exit-fluid,
+  .leida-transition-spring,
+  .leida-exit-spring,
+  .leida-morph-enter,
+  .leida-morph-exit,
+  .leida-shade-enter,
+  .leida-shade-exit,
+  .leida-sheet-enter,
+  .leida-sheet-exit,
+  .leida-depth-backdrop,
+  .leida-press {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
